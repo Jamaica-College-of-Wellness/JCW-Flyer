@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JCW Flyer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .flyer {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(160deg, #0D1F12 0%, #1B3A25 40%, #0D1F12 100%);
+    border: 1px solid rgba(201,137,58,.3);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Decorative corner elements */
+  .flyer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #C9893A, #E8B860, #C9893A, transparent);
+  }
+  .flyer::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #C9893A, #E8B860, #C9893A, transparent);
+  }
+
+  /* Top badge */
+  .top-badge {
+    text-align: center;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid rgba(201,137,58,.15);
+  }
+  .top-badge .sovereign {
+    font-family: 'Jost', sans-serif;
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: rgba(201,137,58,.6);
+    margin-bottom: 6px;
+  }
+  .top-badge .emblem {
+    font-size: 2.4rem;
+    line-height: 1;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 12px rgba(201,137,58,.4));
+  }
+  .top-badge .school-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #E8B860;
+    letter-spacing: .12em;
+    line-height: 1.3;
+  }
+
+  /* Hero section */
+  .hero {
+    padding: 28px 28px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(201,137,58,.5);
+    margin-bottom: 10px;
+  }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FAF5E8;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero-headline em {
+    color: #E8B860;
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: .82rem;
+    color: rgba(250,245,232,.55);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 90 days badge */
+  .days-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,137,58,.12);
+    border: 1px solid rgba(201,137,58,.3);
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 24px;
+  }
+  .days-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #E8B860;
+    line-height: 1;
+  }
+  .days-text {
+    font-size: .72rem;
+    color: rgba(250,245,232,.6);
+    line-height: 1.4;
+    text-align: left;
+  }
+  .days-text strong {
+    display: block;
+    color: #E8B860;
+    font-size: .78rem;
+  }
+
+  /* What you earn */
+  .earn-section {
+    background: rgba(0,0,0,.2);
+    border-top: 1px solid rgba(201,137,58,.1);
+    border-bottom: 1px solid rgba(201,137,58,.1);
+    padding: 20px 28px;
+  }
+  .earn-title {
+    font-family: 'Jost', sans-serif;
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(201,137,58,.5);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .earn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .earn-item {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(201,137,58,.12);
+    border-radius: 3px;
+    padding: 12px;
+    text-align: center;
+  }
+  .earn-icon { font-size: 1.3rem; margin-bottom: 4px; }
+  .earn-amount {
+    font-family: 'Cinzel', serif;
+    font-size: .9rem;
+    font-weight: 700;
+    color: #E8B860;
+    margin-bottom: 2px;
+  }
+  .earn-desc {
+    font-size: .65rem;
+    color: rgba(250,245,232,.4);
+    line-height: 1.4;
+  }
+
+  /* Courses */
+  .courses-section {
+    padding: 20px 28px;
+  }
+  .courses-title {
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(201,137,58,.5);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .course-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,137,58,.08);
+  }
+  .course-item:last-child { border-bottom: none; }
+  .course-left { display: flex; align-items: center; gap: 10px; }
+  .course-icon { font-size: 1.1rem; }
+  .course-name {
+    font-size: .8rem;
+    color: rgba(250,245,232,.8);
+    font-weight: 600;
+  }
+  .course-price {
+    font-family: 'Cinzel', serif;
+    font-size: .78rem;
+    color: #E8B860;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .course-installment {
+    font-size: .6rem;
+    color: rgba(250,245,232,.3);
+    text-align: right;
+    margin-top: 1px;
+  }
+
+  /* Who is this for */
+  .who-section {
+    background: rgba(0,0,0,.2);
+    border-top: 1px solid rgba(201,137,58,.1);
+    padding: 18px 28px;
+  }
+  .who-title {
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(201,137,58,.5);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .who-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .who-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: .78rem;
+    color: rgba(250,245,232,.6);
+    line-height: 1.5;
+  }
+  .who-item::before {
+    content: '✦';
+    color: #C9893A;
+    font-size: .65rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 24px 28px;
+    text-align: center;
+  }
+  .cta-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .88rem;
+    color: rgba(201,137,58,.5);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .cta-btn {
+    display: block;
+    background: linear-gradient(135deg, #1B3A25, #2A5538);
+    border: 1px solid rgba(201,137,58,.4);
+    border-radius: 2px;
+    padding: 14px 20px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: all .2s;
+  }
+  .cta-btn-label {
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(201,137,58,.6);
+    margin-bottom: 3px;
+  }
+  .cta-btn-url {
+    font-family: 'Cinzel', serif;
+    font-size: .82rem;
+    color: #E8B860;
+    letter-spacing: .05em;
+  }
+  .cta-signal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(42,130,200,.1);
+    border: 1px solid rgba(42,130,200,.25);
+    border-radius: 2px;
+    padding: 12px 20px;
+  }
+  .cta-signal-icon { font-size: 1.1rem; }
+  .cta-signal-text {
+    font-size: .78rem;
+    color: rgba(168,208,255,.8);
+    line-height: 1.4;
+  }
+  .cta-signal-text strong {
+    display: block;
+    color: #a8d0ff;
+    font-size: .82rem;
+  }
+
+  /* Bottom */
+  .bottom-bar {
+    text-align: center;
+    padding: 12px 20px 16px;
+    border-top: 1px solid rgba(201,137,58,.1);
+  }
+  .bottom-bar p {
+    font-size: .6rem;
+    color: rgba(250,245,232,.2);
+    line-height: 1.6;
+    letter-spacing: .05em;
+  }
+
+  /* Share prompt */
+  .share-prompt {
+    margin-top: 20px;
+    text-align: center;
+    max-width: 480px;
+  }
+  .share-prompt p {
+    font-size: .75rem;
+    color: rgba(250,245,232,.3);
+    font-family: 'Jost', sans-serif;
+    line-height: 1.6;
+  }
+  .share-prompt strong { color: rgba(201,137,58,.5); }
+
+  /* Copy message button */
+  .copy-btn {
+    margin-top: 12px;
+    background: rgba(27,58,37,.4);
+    border: 1px solid rgba(201,137,58,.2);
+    color: rgba(232,184,96,.7);
+    font-family: 'Jost', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .copy-btn:hover { background: rgba(27,58,37,.7); color: #E8B860; }
+</style>
+</head>
+<body>
+
+<div class="flyer">
+
+  <!-- TOP BADGE -->
+  <div class="top-badge">
+    <div class="sovereign">Sovereign Government of TasKiGi Creek Territory Nation State</div>
+    <div class="emblem">🌿</div>
+    <div class="school-name">JAMAICA COLLEGE OF WELLNESS</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Now Enrolling — Limited Places</div>
+    <h1 class="hero-headline">
+      Turn Your Yard Into<br>
+      <em>Your Income</em>
+    </h1>
+    <p class="hero-sub">
+      The plants growing outside your door right now are medicine, income, and power. 
+      In 90 days you can be a certified Health Minister — 
+      earning from your knowledge, your community, and your ancestral healing tradition.
+    </p>
+    <div class="days-badge">
+      <div class="days-num">90</div>
+      <div class="days-text">
+        <strong>Days to Certification</strong>
+        Health Minister · AIMB Credential · Sovereign Practice
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT YOU CAN EARN -->
+  <div class="earn-section">
+    <div class="earn-title">What Certified Health Ministers Earn</div>
+    <div class="earn-grid">
+      <div class="earn-item">
+        <div class="earn-icon">🌿</div>
+        <div class="earn-amount">J$120,000</div>
+        <div class="earn-desc">per month from consultations (10 clients/week)</div>
+      </div>
+      <div class="earn-item">
+        <div class="earn-icon">🫙</div>
+        <div class="earn-amount">J$60,000</div>
+        <div class="earn-desc">per month selling herb products and teas</div>
+      </div>
+      <div class="earn-item">
+        <div class="earn-icon">📱</div>
+        <div class="earn-amount">J$37,500</div>
+        <div class="earn-desc">per workshop teaching what you know</div>
+      </div>
+      <div class="earn-item">
+        <div class="earn-icon">🎓</div>
+        <div class="earn-amount">J$15,000</div>
+        <div class="earn-desc">per referral bonus unlocking advanced content</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="courses-section">
+    <div class="courses-title">Certificate Programmes</div>
+    <div class="course-item">
+      <div class="course-left">
+        <span class="course-icon">🌱</span>
+        <span class="course-name">Nature Wellness</span>
+      </div>
+      <div>
+        <div class="course-price">J$18,500</div>
+        <div class="course-installment">or J$5,000 × 4 months</div>
+      </div>
+    </div>
+    <div class="course-item">
+      <div class="course-left">
+        <span class="course-icon">🌬️</span>
+        <span class="course-name">Medical Cannabis</span>
+      </div>
+      <div>
+        <div class="course-price">J$22,000</div>
+        <div class="course-installment">or J$6,000 × 4 months</div>
+      </div>
+    </div>
+    <div class="course-item">
+      <div class="course-left">
+        <span class="course-icon">✦</span>
+        <span class="course-name">Spiritual Wellness</span>
+      </div>
+      <div>
+        <div class="course-price">J$20,000</div>
+        <div class="course-installment">or J$5,500 × 4 months</div>
+      </div>
+    </div>
+    <div class="course-item">
+      <div class="course-left">
+        <span class="course-icon">🍽️</span>
+        <span class="course-name">Healing Chef</span>
+      </div>
+      <div>
+        <div class="course-price">J$19,500</div>
+        <div class="course-installment">or J$5,200 × 4 months</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO IS THIS FOR -->
+  <div class="who-section">
+    <div class="who-title">This Is For You If</div>
+    <div class="who-list">
+      <div class="who-item">You need an income and you are tired of waiting for a job that may never come</div>
+      <div class="who-item">You already know bush medicine and want the credential to practice and earn from it</div>
+      <div class="who-item">You want to serve your community and be paid for that service</div>
+      <div class="who-item">You are ready to own your knowledge and your economic future</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <p class="cta-verse">"The plants in your yard are not weeds.<br>They are your pharmacy, your income, and your sovereignty."</p>
+
+    <a class="cta-btn" href="https://jamaica-college-of-wellness.github.io/JCW--website" target="_blank">
+      <div class="cta-btn-label">Enrol Now — Limited Places</div>
+      <div class="cta-btn-url">jamaica-college-of-wellness.github.io/JCW--website</div>
+    </a>
+
+    <div class="cta-signal">
+      <div class="cta-signal-icon">📲</div>
+      <div class="cta-signal-text">
+        <strong>Message us on Signal</strong>
+        +1 (876) 322-1846 · Questions answered within 24 hours
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-bar">
+    <p>
+      Jamaica College of Wellness · Sovereign Government of TasKiGi Creek Territory Nation State<br>
+      Rockbrook, St. Thomas Parish, Jamaica · Protected under UNDRIP Article 31
+    </p>
+  </div>
+
+</div>
+
+<!-- COPY MESSAGE BUTTON -->
+<div class="share-prompt">
+  <p>
+    <strong>Share this flyer on WhatsApp, Instagram, Facebook and Signal.</strong><br>
+    Tap the button below to copy a ready-made message to send with it.
+  </p>
+  <button class="copy-btn" onclick="copyMessage()">📋 Copy WhatsApp Message</button>
+  <p id="copied" style="color:rgba(201,137,58,.6);margin-top:8px;font-size:.72rem;display:none">✓ Copied! Paste it into WhatsApp now.</p>
+</div>
+
+<script>
+function copyMessage() {
+  const msg = `🌿 *Jamaica College of Wellness — Now Enrolling*
+
+In 90 days you can be a certified Health Minister — earning from Jamaican plant medicine, your community, and your ancestral healing tradition.
+
+📚 *Courses from J$18,500* (instalment plans available)
+✦ Nature Wellness
+✦ Medical Cannabis  
+✦ Spiritual Wellness
+✦ Healing Chef
+
+💰 *Certified Health Ministers earn:*
+• J$120,000/month from consultations
+• J$60,000/month from herb products
+• J$37,500 per community workshop
+
+👉 *Enrol now:* jamaica-college-of-wellness.github.io/JCW--website
+📲 *Signal:* +1 (876) 322-1846
+  navigator.clipboard.writeText(msg).then(() => {
+    document.getElementById('copied').style.display = 'block';
+  }).catch(() => {
+    prompt('Copy this message:', msg);
+  });
+}
+</script>
+</body>
+</html>
